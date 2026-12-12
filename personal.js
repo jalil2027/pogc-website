@@ -17,22 +17,152 @@
     }
   };
 
+  const extraTranslations = {
+    en: {
+      prototypeDisclaimer: 'Preview only. Messages and chat history are saved only in this browser on this device. Nothing is sent to an AI model or a server.',
+      historyTitle: 'Conversation history', historyIntro: 'Your preview conversations are stored only in this browser on this device.',
+      historyEmpty: 'No saved conversations yet. Start a conversation and it will appear here.',
+      clearHistory: 'Clear local history', deleteConversation: 'Delete conversation', openConversation: 'Open conversation',
+      storageUnavailable: 'This browser could not save local history. Conversations may disappear when you close the page.',
+      historyCleared: 'Local conversation history cleared.', conversationDeleted: 'Conversation deleted.',
+      confirmClear: 'Delete all conversation history saved in this browser on this device?',
+      confirmDelete: 'Delete this conversation from local history?', localOnly: 'Stored on this device only',
+      memoryNotice: 'Personal memory is not active. This preview does not create a profile or save facts as memory.',
+      settingsNotice: 'This preview has no account or cloud settings. Choose the interface language from the menu above.',
+      accountNotice: 'User accounts are not connected in this preview.'
+    },
+    fa: {
+      prototypeDisclaimer: 'این نسخه پیش‌نمایش است. پیام‌ها و تاریخچه فقط در همین مرورگر و روی همین دستگاه ذخیره می‌شوند؛ هیچ اطلاعاتی به مدل هوش مصنوعی یا سرور ارسال نمی‌شود.',
+      historyTitle: 'تاریخچه گفت‌وگوها', historyIntro: 'گفت‌وگوهای این پیش‌نمایش فقط در همین مرورگر و روی همین دستگاه ذخیره می‌شوند.',
+      historyEmpty: 'هنوز گفت‌وگویی ذخیره نشده است. گفت‌وگوی تازه‌ای آغاز کنید تا اینجا نمایش داده شود.',
+      clearHistory: 'پاک‌کردن تاریخچه محلی', deleteConversation: 'حذف گفت‌وگو', openConversation: 'بازکردن گفت‌وگو',
+      storageUnavailable: 'مرورگر نتوانست تاریخچه را ذخیره کند. ممکن است با بستن صفحه، گفت‌وگوها از بین بروند.',
+      historyCleared: 'تاریخچه گفت‌وگوهای محلی پاک شد.', conversationDeleted: 'گفت‌وگو حذف شد.',
+      confirmClear: 'همه تاریخچه گفت‌وگوهای ذخیره‌شده در همین مرورگر و دستگاه پاک شود؟',
+      confirmDelete: 'این گفت‌وگو از تاریخچه محلی حذف شود؟', localOnly: 'فقط روی همین دستگاه ذخیره می‌شود',
+      memoryNotice: 'حافظه شخصی هنوز فعال نیست. این پیش‌نمایش پروفایل نمی‌سازد و اطلاعاتی را به‌عنوان حافظه ذخیره نمی‌کند.',
+      settingsNotice: 'در این پیش‌نمایش حساب کاربری یا تنظیمات ابری وجود ندارد. زبان رابط را از منوی بالای صفحه انتخاب کنید.',
+      accountNotice: 'حساب کاربری در این پیش‌نمایش متصل نیست.'
+    },
+    ar: {
+      prototypeDisclaimer: 'هذه معاينة فقط. تُحفظ الرسائل وسجل المحادثات في هذا المتصفح وعلى هذا الجهاز فقط. لا تُرسل أي بيانات إلى نموذج ذكاء اصطناعي أو خادم.',
+      historyTitle: 'سجل المحادثات', historyIntro: 'تُحفظ محادثات المعاينة في هذا المتصفح وعلى هذا الجهاز فقط.',
+      historyEmpty: 'لا توجد محادثات محفوظة بعد. ابدأ محادثة جديدة لتظهر هنا.',
+      clearHistory: 'مسح السجل المحلي', deleteConversation: 'حذف المحادثة', openConversation: 'فتح المحادثة',
+      storageUnavailable: 'تعذّر على المتصفح حفظ السجل المحلي. قد تختفي المحادثات عند إغلاق الصفحة.',
+      historyCleared: 'تم مسح سجل المحادثات المحلي.', conversationDeleted: 'تم حذف المحادثة.',
+      confirmClear: 'هل تريد حذف سجل المحادثات المحفوظ في هذا المتصفح وعلى هذا الجهاز؟',
+      confirmDelete: 'هل تريد حذف هذه المحادثة من السجل المحلي؟', localOnly: 'محفوظ على هذا الجهاز فقط',
+      memoryNotice: 'الذاكرة الشخصية غير مفعّلة. لا تنشئ هذه المعاينة ملفاً شخصياً ولا تحفظ معلومات كذاكرة.',
+      settingsNotice: 'لا تتضمن هذه المعاينة حساباً أو إعدادات سحابية. اختر لغة الواجهة من القائمة أعلاه.',
+      accountNotice: 'حسابات المستخدمين غير متصلة في هذه المعاينة.'
+    },
+    es: {
+      prototypeDisclaimer: 'Solo es una vista previa. Los mensajes y el historial se guardan únicamente en este navegador y dispositivo. No se envían a ningún modelo de IA ni servidor.',
+      historyTitle: 'Historial de conversaciones', historyIntro: 'Las conversaciones de esta vista previa se guardan solo en este navegador y dispositivo.',
+      historyEmpty: 'Aún no hay conversaciones guardadas. Inicia una conversación para verla aquí.',
+      clearHistory: 'Borrar historial local', deleteConversation: 'Eliminar conversación', openConversation: 'Abrir conversación',
+      storageUnavailable: 'El navegador no pudo guardar el historial local. Las conversaciones podrían perderse al cerrar la página.',
+      historyCleared: 'Se ha borrado el historial local.', conversationDeleted: 'Conversación eliminada.',
+      confirmClear: '¿Eliminar todo el historial guardado en este navegador y dispositivo?',
+      confirmDelete: '¿Eliminar esta conversación del historial local?', localOnly: 'Guardado solo en este dispositivo',
+      memoryNotice: 'La memoria personal no está activa. Esta vista previa no crea un perfil ni guarda datos como memoria.',
+      settingsNotice: 'Esta vista previa no tiene cuenta ni ajustes en la nube. Elige el idioma de la interfaz en el menú superior.',
+      accountNotice: 'Las cuentas de usuario no están conectadas en esta vista previa.'
+    },
+    zh: {
+      prototypeDisclaimer: '此版本仅为预览。消息和对话历史仅保存在此设备的此浏览器中，不会发送给 AI 模型或服务器。',
+      historyTitle: '对话历史', historyIntro: '此预览中的对话仅保存在此设备的此浏览器中。',
+      historyEmpty: '尚无已保存的对话。开始新对话后，它会显示在这里。',
+      clearHistory: '清除本地历史', deleteConversation: '删除对话', openConversation: '打开对话',
+      storageUnavailable: '浏览器无法保存本地历史。关闭页面后，对话可能会丢失。',
+      historyCleared: '本地对话历史已清除。', conversationDeleted: '对话已删除。',
+      confirmClear: '要删除此设备此浏览器中保存的全部对话历史吗？',
+      confirmDelete: '要从本地历史中删除此对话吗？', localOnly: '仅保存在此设备',
+      memoryNotice: '个人记忆尚未启用。此预览不会创建个人资料，也不会将信息保存为记忆。',
+      settingsNotice: '此预览没有用户账户或云端设置。请从上方菜单选择界面语言。',
+      accountNotice: '此预览尚未连接用户账户。'
+    }
+  };
+
   const languageSelect = document.getElementById('languageSelect');
   const messageInput = document.getElementById('messageInput');
   const composerForm = document.getElementById('composerForm');
   const welcomeBlock = document.getElementById('welcomeBlock');
   const conversationView = document.getElementById('conversationView');
+  const historyPanel = document.getElementById('historyPanel');
+  const historyList = document.getElementById('historyList');
+  const historyEmpty = document.getElementById('historyEmpty');
+  const clearHistoryBtn = document.getElementById('clearHistoryBtn');
   const messageList = document.getElementById('messageList');
   const toast = document.getElementById('noticeToast');
+  const STORAGE_KEY = 'pogc-ai-personal-preview-v2';
+  const LANGUAGE_KEY = 'pogc-ai-personal-language';
+  const localeByLanguage = { en: 'en-US', fa: 'fa-IR', ar: 'ar', es: 'es-ES', zh: 'zh-CN' };
   let currentLanguage = 'en';
+  let currentConversation = null;
+  let conversations = [];
+  let storageAvailable = true;
   let toastTimer;
 
-  const t = (key) => (translations[currentLanguage] && translations[currentLanguage][key]) || translations.en[key] || key;
+  const t = (key) => extraTranslations[currentLanguage]?.[key] || translations[currentLanguage]?.[key] || translations.en[key] || key;
   const showToast = (key) => {
     toast.textContent = t(key);
     toast.classList.add('visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
+    toastTimer = setTimeout(() => toast.classList.remove('visible'), 3000);
+  };
+
+  const safeStorage = {
+    get(key) { try { return window.localStorage.getItem(key); } catch { storageAvailable = false; return null; } },
+    set(key, value) { try { window.localStorage.setItem(key, value); return true; } catch { storageAvailable = false; return false; } },
+    remove(key) { try { window.localStorage.removeItem(key); return true; } catch { storageAvailable = false; return false; } }
+  };
+
+  const loadConversations = () => {
+    const raw = safeStorage.get(STORAGE_KEY);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter((item) => item && typeof item.id === 'string' && Array.isArray(item.messages))
+        .map((item) => ({
+          id: item.id,
+          createdAt: Number(item.createdAt) || Date.now(),
+          updatedAt: Number(item.updatedAt) || Number(item.createdAt) || Date.now(),
+          messages: item.messages.filter((message) => message && ['user', 'assistant'].includes(message.role) && typeof message.text === 'string')
+            .map((message) => ({ role: message.role, text: message.text, at: Number(message.at) || Date.now() }))
+        }))
+        .filter((item) => item.messages.length > 0)
+        .sort((a, b) => b.updatedAt - a.updatedAt)
+        .slice(0, 40);
+    } catch {
+      safeStorage.remove(STORAGE_KEY);
+      return [];
+    }
+  };
+
+  const persistConversations = () => {
+    conversations = conversations.sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 40);
+    if (!safeStorage.set(STORAGE_KEY, JSON.stringify(conversations))) showToast('storageUnavailable');
+  };
+
+  const setActiveNav = (panel) => {
+    document.querySelectorAll('[data-panel]').forEach((button) => {
+      const active = button.dataset.panel === panel;
+      button.classList.toggle('active', active);
+      if (active) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+  };
+
+  const setView = (view) => {
+    welcomeBlock.hidden = view !== 'welcome';
+    conversationView.hidden = view !== 'chat';
+    historyPanel.hidden = view !== 'history';
+    if (view === 'welcome' || view === 'chat') setActiveNav('chat');
+    else setActiveNav(view);
+    if (view === 'history') renderHistory();
   };
 
   const setLanguage = (lang, announce = false) => {
@@ -43,18 +173,73 @@
     document.body.classList.toggle('rtl', rtl);
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.dataset.i18n;
-      if (translations[currentLanguage][key]) el.textContent = translations[currentLanguage][key];
+      el.textContent = t(key);
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
       const key = el.dataset.i18nPlaceholder;
-      if (translations[currentLanguage][key]) el.placeholder = translations[currentLanguage][key];
+      el.placeholder = t(key);
     });
     languageSelect.value = currentLanguage;
     document.title = currentLanguage === 'fa' ? 'POGC AI Personal | پیش‌نمایش طراحی' : 'POGC AI Personal | Design Preview';
+    safeStorage.set(LANGUAGE_KEY, currentLanguage);
+    if (!historyPanel.hidden) renderHistory();
+    else if (!conversationView.hidden && messageList.children.length) renderConversation();
     if (announce) showToast('languageNotice');
   };
 
-  const addMessage = (who, text) => {
+  const formatDate = (timestamp) => {
+    try {
+      return new Intl.DateTimeFormat(localeByLanguage[currentLanguage], { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(timestamp));
+    } catch { return new Date(timestamp).toLocaleString(); }
+  };
+
+  const conversationTitle = (conversation) => {
+    const firstUserMessage = conversation.messages.find((message) => message.role === 'user');
+    if (!firstUserMessage) return t('newChat');
+    const clean = firstUserMessage.text.replace(/\s+/g, ' ').trim();
+    return clean.length > 64 ? `${clean.slice(0, 61)}…` : clean;
+  };
+
+  const renderHistory = () => {
+    historyList.replaceChildren();
+    historyEmpty.hidden = conversations.length > 0;
+    clearHistoryBtn.disabled = conversations.length === 0;
+    conversations.forEach((conversation) => {
+      const entry = document.createElement('article');
+      entry.className = 'history-entry';
+
+      const openButton = document.createElement('button');
+      openButton.type = 'button';
+      openButton.className = 'history-open';
+      openButton.dataset.openConversation = conversation.id;
+      openButton.setAttribute('aria-label', `${t('openConversation')}: ${conversationTitle(conversation)}`);
+
+      const title = document.createElement('strong');
+      title.className = 'history-entry-title';
+      title.textContent = conversationTitle(conversation);
+      const preview = document.createElement('span');
+      preview.className = 'history-entry-preview';
+      const lastMessage = conversation.messages[conversation.messages.length - 1];
+      preview.textContent = lastMessage ? lastMessage.text.replace(/\s+/g, ' ').slice(0, 120) : '';
+      const date = document.createElement('small');
+      date.className = 'history-entry-date';
+      date.textContent = formatDate(conversation.updatedAt);
+      openButton.append(title, preview, date);
+
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.className = 'history-delete';
+      deleteButton.dataset.deleteConversation = conversation.id;
+      deleteButton.textContent = '×';
+      deleteButton.setAttribute('aria-label', `${t('deleteConversation')}: ${conversationTitle(conversation)}`);
+      deleteButton.title = t('deleteConversation');
+
+      entry.append(openButton, deleteButton);
+      historyList.append(entry);
+    });
+  };
+
+  const addMessage = (who, text, timestamp = Date.now()) => {
     const row = document.createElement('div');
     row.className = `message ${who}`;
     const avatar = document.createElement('div');
@@ -69,19 +254,47 @@
     body.textContent = text;
     bubble.append(label, body);
     row.append(avatar, bubble);
-    messageList.appendChild(row);
-    conversationView.hidden = false;
+    messageList.append(row);
+  };
+
+  const renderConversation = () => {
+    messageList.replaceChildren();
+    if (!currentConversation || !currentConversation.messages.length) {
+      setView('welcome');
+      return;
+    }
+    currentConversation.messages.forEach((message) => addMessage(message.role, message.text, message.at));
     welcomeBlock.hidden = true;
+    historyPanel.hidden = true;
+    conversationView.hidden = false;
     conversationView.scrollTop = conversationView.scrollHeight;
+    setActiveNav('chat');
+  };
+
+  const saveCurrentConversation = () => {
+    if (!currentConversation || !currentConversation.messages.length) return;
+    currentConversation.updatedAt = Date.now();
+    const existingIndex = conversations.findIndex((item) => item.id === currentConversation.id);
+    if (existingIndex >= 0) conversations[existingIndex] = currentConversation;
+    else conversations.push(currentConversation);
+    persistConversations();
   };
 
   const sendMessage = (text) => {
     const trimmed = text.trim();
     if (!trimmed) { showToast('emptyInput'); return; }
-    addMessage('user', trimmed);
-    addMessage('assistant', t('demoReply'));
+    if (!currentConversation) {
+      const now = Date.now();
+      currentConversation = { id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `conversation-${now}-${Math.random().toString(16).slice(2)}`, createdAt: now, updatedAt: now, messages: [] };
+    }
+    const now = Date.now();
+    currentConversation.messages.push({ role: 'user', text: trimmed, at: now });
+    currentConversation.messages.push({ role: 'assistant', text: t('demoReply'), at: Date.now() });
+    saveCurrentConversation();
     messageInput.value = '';
+    renderConversation();
     messageInput.focus();
+    if (!historyPanel.hidden) renderHistory();
   };
 
   languageSelect.addEventListener('change', () => setLanguage(languageSelect.value, true));
@@ -95,40 +308,86 @@
       sendMessage(messageInput.value);
     }
   });
+
+  const prompts = {
+    'Help me plan my week.': {
+      en: 'Help me plan my week.', fa: 'برای برنامه‌ریزی هفته‌ام کمکم کن.', ar: 'ساعدني في التخطيط لأسبوعي.', es: 'Ayúdame a planificar mi semana.', zh: '帮我规划这一周。'
+    },
+    'Explain a complex topic in simple terms.': {
+      en: 'Explain a complex topic in simple terms.', fa: 'یک موضوع پیچیده را ساده برایم توضیح بده.', ar: 'اشرح لي موضوعاً معقداً بطريقة بسيطة.', es: 'Explícame un tema complejo de forma sencilla.', zh: '请用简单的方式解释一个复杂主题。'
+    },
+    'Help me draft a professional email.': {
+      en: 'Help me draft a professional email.', fa: 'برای نوشتن یک ایمیل حرفه‌ای کمکم کن.', ar: 'ساعدني في كتابة بريد إلكتروني مهني.', es: 'Ayúdame a redactar un correo profesional.', zh: '帮我起草一封专业邮件。'
+    }
+  };
+
   document.querySelectorAll('[data-prompt]').forEach((button) => {
     button.addEventListener('click', () => {
-      const prompts = {
-        en: button.dataset.prompt,
-        fa: button.dataset.prompt === 'Help me plan my week.' ? 'برای برنامه‌ریزی هفته‌ام کمکم کن.' : button.dataset.prompt === 'Explain a complex topic in simple terms.' ? 'یک موضوع پیچیده را ساده برایم توضیح بده.' : 'برای نوشتن یک ایمیل حرفه‌ای کمکم کن.',
-        ar: button.dataset.prompt === 'Help me plan my week.' ? 'ساعدني في التخطيط لأسبوعي.' : button.dataset.prompt === 'Explain a complex topic in simple terms.' ? 'اشرح لي موضوعاً معقداً بطريقة بسيطة.' : 'ساعدني في كتابة بريد إلكتروني مهني.',
-        es: button.dataset.prompt === 'Help me plan my week.' ? 'Ayúdame a planificar mi semana.' : button.dataset.prompt === 'Explain a complex topic in simple terms.' ? 'Explícame un tema complejo de forma sencilla.' : 'Ayúdame a redactar un correo profesional.',
-        zh: button.dataset.prompt === 'Help me plan my week.' ? '帮我规划这一周。' : button.dataset.prompt === 'Explain a complex topic in simple terms.' ? '请用简单的方式解释一个复杂主题。' : '帮我起草一封专业邮件。'
-      };
-      messageInput.value = prompts[currentLanguage] || prompts.en;
+      const prompt = prompts[button.dataset.prompt];
+      messageInput.value = prompt ? prompt[currentLanguage] : button.dataset.prompt;
       messageInput.focus();
     });
   });
+
   document.getElementById('newChatBtn').addEventListener('click', () => {
+    currentConversation = null;
     messageList.replaceChildren();
-    conversationView.hidden = true;
-    welcomeBlock.hidden = false;
     messageInput.value = '';
+    setView('welcome');
     showToast('cleared');
   });
+
   document.querySelectorAll('[data-panel]').forEach((button) => {
     button.addEventListener('click', () => {
-      document.querySelectorAll('[data-panel]').forEach((item) => item.classList.remove('active'));
-      button.classList.add('active');
       const panel = button.dataset.panel;
       if (panel === 'chat') {
-        if (messageList.children.length === 0) { welcomeBlock.hidden = false; conversationView.hidden = true; }
-        else { welcomeBlock.hidden = true; conversationView.hidden = false; }
-      } else if (panel === 'history') showToast('historyNotice');
-      else if (panel === 'memory') showToast('memoryNotice');
-      else if (panel === 'settings') showToast('settingsNotice');
+        if (currentConversation && currentConversation.messages.length) renderConversation();
+        else setView('welcome');
+      } else if (panel === 'history') setView('history');
+      else if (panel === 'memory') { setView('welcome'); setActiveNav('memory'); showToast('memoryNotice'); }
+      else if (panel === 'settings') { setView('welcome'); setActiveNav('settings'); showToast('settingsNotice'); }
     });
   });
+
+  historyList.addEventListener('click', (event) => {
+    const deleteButton = event.target.closest('[data-delete-conversation]');
+    if (deleteButton) {
+      const id = deleteButton.dataset.deleteConversation;
+      if (!window.confirm(t('confirmDelete'))) return;
+      conversations = conversations.filter((item) => item.id !== id);
+      if (currentConversation && currentConversation.id === id) {
+        currentConversation = null;
+        messageList.replaceChildren();
+      }
+      persistConversations();
+      renderHistory();
+      showToast('conversationDeleted');
+      return;
+    }
+    const openButton = event.target.closest('[data-open-conversation]');
+    if (openButton) {
+      const conversation = conversations.find((item) => item.id === openButton.dataset.openConversation);
+      if (!conversation) return;
+      currentConversation = conversation;
+      renderConversation();
+    }
+  });
+
+  clearHistoryBtn.addEventListener('click', () => {
+    if (!conversations.length || !window.confirm(t('confirmClear'))) return;
+    conversations = [];
+    currentConversation = null;
+    safeStorage.remove(STORAGE_KEY);
+    messageList.replaceChildren();
+    renderHistory();
+    showToast('historyCleared');
+  });
+
   document.getElementById('accountBtn').addEventListener('click', () => showToast('accountNotice'));
 
-  setLanguage('en');
+  conversations = loadConversations();
+  const storedLanguage = safeStorage.get(LANGUAGE_KEY);
+  setLanguage(translations[storedLanguage] ? storedLanguage : 'en');
+  if (!storageAvailable) showToast('storageUnavailable');
+  setView('welcome');
 })();

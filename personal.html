@@ -94,6 +94,19 @@
           <div class="conversation-heading"><span class="conversation-status"></span><span data-i18n="conversationPreview">Conversation preview</span></div>
           <div class="message-list" id="messageList" aria-live="polite"></div>
         </div>
+
+        <section class="history-panel" id="historyPanel" aria-labelledby="historyPanelTitle" hidden>
+          <div class="history-header">
+            <div>
+              <div class="history-eyebrow" data-i18n="localOnly">Stored on this device only</div>
+              <h2 id="historyPanelTitle" data-i18n="historyTitle">Conversation history</h2>
+              <p data-i18n="historyIntro">Your preview conversations are stored only in this browser on this device.</p>
+            </div>
+            <button class="clear-history-btn" id="clearHistoryBtn" type="button" data-i18n="clearHistory">Clear local history</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+          <div class="history-empty" id="historyEmpty" data-i18n="historyEmpty" hidden>No saved conversations yet. Start a conversation and it will appear here.</div>
+        </section>
       </section>
 
       <footer class="composer-area">
