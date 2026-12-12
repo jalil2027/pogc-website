@@ -78,3 +78,10 @@ body.rtl .ai-language-line,body.rtl .ai-overline,body.rtl .ai-card-index{letter-
   body.rtl .ai-product-card li,
   body.rtl .ai-footer-note p { line-height: 2.15; }
 }
+
+
+/* Link from the POGC AI introduction to the Personal interface preview. */
+.ai-card-action{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:10px 14px;border:1px solid rgba(200,169,107,.55);color:var(--gold2);font-size:11px;letter-spacing:.2px;transition:background .2s,border-color .2s,color .2s}
+.ai-card-action:hover{background:rgba(200,169,107,.12);border-color:var(--gold2);color:#f0dfbd}
+.ai-card-action span{font-size:15px;line-height:1}
+body.rtl .ai-card-action{direction:rtl}

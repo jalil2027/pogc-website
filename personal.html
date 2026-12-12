@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1426">
+  <meta name="description" content="POGC AI Personal — a design preview of the future personal AI workspace.">
+  <title>POGC AI Personal | Design Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="personal.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Application sidebar">
+      <a class="brand-lockup" href="index.html" aria-label="Return to POGC website">
+        <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+        <span class="brand-name"><strong>POGC <em>AI</em></strong><small>PERSONAL</small></span>
+      </a>
+
+      <div class="sidebar-label" data-i18n="workspace">PERSONAL WORKSPACE</div>
+      <button class="new-chat-btn" id="newChatBtn" type="button"><span aria-hidden="true">＋</span><span data-i18n="newChat">New conversation</span></button>
+
+      <nav class="side-nav" aria-label="Workspace navigation">
+        <button class="side-link active" type="button" data-panel="chat"><span class="nav-icon">◫</span><span data-i18n="chat">Chat</span></button>
+        <button class="side-link" type="button" data-panel="history"><span class="nav-icon">◷</span><span data-i18n="history">Conversation history</span></button>
+        <button class="side-link" type="button" data-panel="memory"><span class="nav-icon">◇</span><span data-i18n="memory">Memory & privacy</span></button>
+        <button class="side-link" type="button" data-panel="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">Settings</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="preview-card">
+          <span class="preview-dot"></span>
+          <div><strong data-i18n="previewMode">Design preview</strong><small data-i18n="previewModeNote">AI connection is not active</small></div>
+        </div>
+        <a class="back-link" href="index.html"><span aria-hidden="true">←</span><span data-i18n="backToPogc">Back to POGC website</span></a>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-context"><span class="context-mark"></span><span data-i18n="personalAssistant">Personal AI assistant</span></div>
+        <div class="topbar-actions">
+          <span class="preview-pill" data-i18n="previewBadge">DESIGN PREVIEW</span>
+          <label class="language-picker-wrap" aria-label="Language">
+            <span class="language-symbol">文</span>
+            <select id="languageSelect" aria-label="Choose language">
+              <option value="en">English</option>
+              <option value="fa">فارسی</option>
+              <option value="ar">العربية</option>
+              <option value="es">Español</option>
+              <option value="zh">中文</option>
+            </select>
+          </label>
+          <button class="avatar-btn" id="accountBtn" type="button" aria-label="Account preview">P</button>
+        </div>
+      </header>
+
+      <section class="workspace" id="workspace" aria-label="POGC AI Personal workspace">
+        <div class="welcome-block" id="welcomeBlock">
+          <div class="welcome-emblem" aria-hidden="true">
+            <div class="emblem-ring ring-a"></div><div class="emblem-ring ring-b"></div>
+            <div class="emblem-core"><span></span><i></i></div>
+            <b class="emblem-star star-a">✦</b><b class="emblem-star star-b">✧</b>
+          </div>
+          <div class="welcome-eyebrow" data-i18n="welcomeEyebrow">A THOUGHTFUL SPACE FOR WHAT'S NEXT</div>
+          <h1 data-i18n="welcomeTitle">A clear space for your next idea.</h1>
+          <p class="welcome-description" data-i18n="welcomeDescription">Ask a question, explore a topic, shape your thoughts or make a plan. Your personal AI workspace is being prepared.</p>
+
+          <div class="quick-start-grid">
+            <button class="quick-card" type="button" data-prompt="Help me plan my week.">
+              <span class="quick-icon icon-calendar">▦</span>
+              <strong data-i18n="quickPlanTitle">Plan with clarity</strong>
+              <small data-i18n="quickPlanText">Turn goals into practical steps.</small>
+              <span class="quick-arrow">↗</span>
+            </button>
+            <button class="quick-card" type="button" data-prompt="Explain a complex topic in simple terms.">
+              <span class="quick-icon icon-learn">⌘</span>
+              <strong data-i18n="quickLearnTitle">Learn something new</strong>
+              <small data-i18n="quickLearnText">Explore ideas at your own pace.</small>
+              <span class="quick-arrow">↗</span>
+            </button>
+            <button class="quick-card" type="button" data-prompt="Help me draft a professional email.">
+              <span class="quick-icon icon-write">✎</span>
+              <strong data-i18n="quickWriteTitle">Write and refine</strong>
+              <small data-i18n="quickWriteText">Give your words a stronger shape.</small>
+              <span class="quick-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="conversation-view" id="conversationView" hidden>
+          <div class="conversation-heading"><span class="conversation-status"></span><span data-i18n="conversationPreview">Conversation preview</span></div>
+          <div class="message-list" id="messageList" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="composerForm">
+          <textarea id="messageInput" rows="1" data-i18n-placeholder="composerPlaceholder" placeholder="Message POGC AI Personal…" aria-label="Message POGC AI Personal"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-tools">
+              <button class="tool-button" type="button" disabled title="Planned for a future version"><span aria-hidden="true">＋</span><span data-i18n="attachFile">Attach file</span><small data-i18n="planned">Planned</small></button>
+              <span class="composer-hint" data-i18n="composerHint">Enter to send · Shift + Enter for a new line</span>
+            </div>
+            <button class="send-button" type="submit" id="sendButton"><span data-i18n="send">Send</span><span aria-hidden="true">↑</span></button>
+          </div>
+        </form>
+        <div class="prototype-disclaimer"><span class="disclaimer-icon">ⓘ</span><span data-i18n="prototypeDisclaimer">Prototype only. Messages stay in this page and are not sent to an AI model. Replies are not generated by AI.</span></div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="notice-toast" id="noticeToast" role="status" aria-live="polite"></div>
+  <script src="personal.js"></script>
+</body>
+</html>
