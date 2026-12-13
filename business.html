@@ -44,7 +44,7 @@
     </nav>
     <div class="content-area">
       <section class="view-section active" id="view-overview">
-        <div class="page-heading"><div><div class="eyebrow" data-i18n="overviewEyebrow">YOUR ORGANIZATION AT A GLANCE</div><h1 data-i18n="welcome">Good morning, team.</h1><p data-i18n="overviewIntro">A clear view of your workspace, priorities and team activity.</p></div><button class="primary-btn" data-go="workspace"><span>✧</span><span data-i18n="openWorkspace">Open AI workspace</span></button></div>
+        <div class="page-heading dashboard-hero"><div class="dashboard-hero-copy"><div class="eyebrow" data-i18n="overviewEyebrow">YOUR ORGANIZATION AT A GLANCE</div><h1 data-i18n="welcome">Good morning, team.</h1><p data-i18n="overviewIntro">A clear view of your workspace, priorities and team activity.</p></div><button class="primary-btn" data-go="workspace"><span>✧</span><span data-i18n="openWorkspace">Open AI workspace</span></button></div>
         <div class="notice-banner"><span class="notice-icon">ⓘ</span><div><b data-i18n="previewNoticeTitle">Product design preview</b><p data-i18n="previewNotice">This is a non-operational prototype. No company data is uploaded, no AI service is connected and all sample figures are illustrative.</p></div><span class="banner-label" data-i18n="prototype">PROTOTYPE</span></div>
         <div class="dashboard-toolbar">
           <div><span class="eyebrow" data-i18n="dashboardSnapshot">MANAGEMENT SNAPSHOT</span><span class="snapshot-note" data-i18n="dashboardSnapshotNote">Illustrative workspace indicators</span></div>
@@ -56,6 +56,15 @@
           <article class="metric-card"><div class="metric-top"><span data-i18n="tasksInProgress">Open priority tasks</span><span class="metric-icon">✓</span></div><strong id="metricTasks">03</strong><small><i class="metric-neutral">—</i> <span data-i18n="sampleMetric">Sample workspace data</span></small><div class="metric-line"><i id="taskMetricBar" style="width:0%"></i></div></article>
           <article class="metric-card"><div class="metric-top"><span data-i18n="documentsInLibrary">Sample documents</span><span class="metric-icon">▤</span></div><strong id="metricDocuments">03</strong><small><i class="metric-neutral">—</i> <span data-i18n="localLibrary">Local sample library</span></small><div class="metric-line"><i style="width:62%"></i></div></article>
         </div>
+        <div class="dashboard-insights-grid">
+          <article class="panel dashboard-chart-panel"><div class="panel-heading"><div><span class="eyebrow" data-i18n="activityTrendEyebrow">ACTIVITY TREND</span><h2 data-i18n="activityTrendTitle">Workspace activity</h2></div><span class="sample-tag" data-i18n="sampleData">ILLUSTRATIVE DATA</span></div><div class="dashboard-chart" id="dashboardChart" role="img" aria-label="Illustrative workspace activity chart"></div><div class="chart-foot"><span><i class="legend-dot"></i><span data-i18n="activityIndex">Illustrative activity index</span></span><b id="chartPeriodLabel">30 DAYS</b></div></article>
+          <article class="panel health-panel"><div class="panel-heading"><div><span class="eyebrow" data-i18n="operationalPulse">OPERATIONAL PULSE</span><h2 data-i18n="workspaceHealth">Workspace health</h2></div><span class="health-indicator"><i></i><span data-i18n="demoStatus">DEMO</span></span></div>
+            <div class="health-row"><span><i class="health-dot gold"></i><span data-i18n="documentsStatus">Document library</span></span><b id="healthDocuments">03</b></div>
+            <div class="health-row"><span><i class="health-dot blue"></i><span data-i18n="teamStatus">Team profiles</span></span><b id="healthTeam">03</b></div>
+            <div class="health-row"><span><i class="health-dot green"></i><span data-i18n="workflowStatus">Enabled workflows</span></span><b id="healthWorkflows">00 / 03</b></div>
+            <p class="health-note" data-i18n="healthNote">Status is calculated from sample items in this browser only.</p>
+          </article>
+        </div>
         <div class="dashboard-grid">
           <article class="panel priority-panel"><div class="panel-heading"><div><span class="eyebrow" data-i18n="focusArea">FOCUS AREA</span><h2 data-i18n="priorityTitle">Priority tasks</h2></div><button class="text-action" data-go="automations" data-i18n="viewAll">View all ↗</button></div>
             <div class="task-list" id="taskList">
@@ -66,15 +75,6 @@
           </article>
           <article class="panel activity-panel"><div class="panel-heading"><div><span class="eyebrow" data-i18n="workspacePulse">WORKSPACE PULSE</span><h2 data-i18n="recentActivity">Recent activity</h2></div><span class="live-label"><i></i><span data-i18n="sampleFeed">SAMPLE FEED</span></span></div>
             <div class="activity-list"><div class="activity-row"><span class="activity-icon gold">✧</span><div><b data-i18n="activityOne">AI workspace concept updated</b><small data-i18n="justNow">Just now · Design preview</small></div></div><div class="activity-row"><span class="activity-icon blue">▤</span><div><b data-i18n="activityTwo">Document intelligence planned</b><small data-i18n="oneHour">1 hour ago · Product roadmap</small></div></div><div class="activity-row"><span class="activity-icon green">♧</span><div><b data-i18n="activityThree">Team workspace structure drafted</b><small data-i18n="yesterday">Yesterday · Workspace setup</small></div></div></div>
-          </article>
-        </div>
-        <div class="dashboard-insights-grid">
-          <article class="panel dashboard-chart-panel"><div class="panel-heading"><div><span class="eyebrow" data-i18n="activityTrendEyebrow">ACTIVITY TREND</span><h2 data-i18n="activityTrendTitle">Workspace activity</h2></div><span class="sample-tag" data-i18n="sampleData">ILLUSTRATIVE DATA</span></div><div class="dashboard-chart" id="dashboardChart" role="img" aria-label="Illustrative workspace activity chart"></div><div class="chart-foot"><span><i class="legend-dot"></i><span data-i18n="activityIndex">Illustrative activity index</span></span><b id="chartPeriodLabel">30 DAYS</b></div></article>
-          <article class="panel health-panel"><div class="panel-heading"><div><span class="eyebrow" data-i18n="operationalPulse">OPERATIONAL PULSE</span><h2 data-i18n="workspaceHealth">Workspace health</h2></div><span class="health-indicator"><i></i><span data-i18n="demoStatus">DEMO</span></span></div>
-            <div class="health-row"><span><i class="health-dot gold"></i><span data-i18n="documentsStatus">Document library</span></span><b id="healthDocuments">03</b></div>
-            <div class="health-row"><span><i class="health-dot blue"></i><span data-i18n="teamStatus">Team profiles</span></span><b id="healthTeam">03</b></div>
-            <div class="health-row"><span><i class="health-dot green"></i><span data-i18n="workflowStatus">Enabled workflows</span></span><b id="healthWorkflows">00 / 03</b></div>
-            <p class="health-note" data-i18n="healthNote">Status is calculated from sample items in this browser only.</p>
           </article>
         </div>
         <div class="bottom-callout"><div class="callout-orbit"><span></span><i></i></div><div><b data-i18n="calloutTitle">Bring clarity to complex work.</b><p data-i18n="calloutText">Explore how a connected AI workspace could support your organization — from everyday tasks to shared knowledge.</p></div><button class="outline-btn" data-go="workspace" data-i18n="exploreWorkspace">Explore workspace ↗</button></div>
