@@ -79,9 +79,25 @@ body.rtl .ai-language-line,body.rtl .ai-overline,body.rtl .ai-card-index{letter-
   body.rtl .ai-footer-note p { line-height: 2.15; }
 }
 
+/* Direct entry links for POGC AI products */
+.ai-product-link{display:block;color:inherit;text-decoration:none;min-width:0;outline-offset:5px}
+.ai-product-link .ai-product-card{height:100%;transition:border-color .22s ease,background .22s ease,transform .22s ease}
+.ai-product-link:hover .ai-product-card,.ai-product-link:focus-visible .ai-product-card{border-color:var(--gold2);background:rgba(200,169,107,.085);transform:translateY(-3px)}
+.ai-enter-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.7px;color:var(--gold2)}
+.ai-enter-link b{font-size:17px;font-weight:400}
+body.rtl .ai-enter-link{letter-spacing:0}
 
-/* Link from the POGC AI introduction to the Personal interface preview. */
-.ai-card-action{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:10px 14px;border:1px solid rgba(200,169,107,.55);color:var(--gold2);font-size:11px;letter-spacing:.2px;transition:background .2s,border-color .2s,color .2s}
-.ai-card-action:hover{background:rgba(200,169,107,.12);border-color:var(--gold2);color:#f0dfbd}
-.ai-card-action span{font-size:15px;line-height:1}
-body.rtl .ai-card-action{direction:rtl}
+
+/* Six proposed POGC Group divisions */
+.division-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.division-card{display:grid;grid-template-columns:42px 1fr 22px;gap:17px;align-items:start;min-height:150px;padding:25px 24px;background:#f8f5ee;border:1px solid #ded6c8;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.division-card:hover{transform:translateY(-3px);border-color:#c8a96b;box-shadow:0 12px 30px rgba(23,34,54,.07)}
+.division-number{font-size:10px;letter-spacing:1px;color:#a88b55;padding-top:5px}
+.division-card h3{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.3;color:#172236;margin:0 0 9px}
+.division-card p{font-size:12px;line-height:1.85;color:#657080;margin:0;max-width:390px}
+.division-mark{font-size:14px;color:#b4945b;text-align:right;padding-top:3px}
+body.rtl .division-grid,body.rtl .division-card{direction:rtl;text-align:right}
+body.rtl .division-card h3{font-family:var(--fa);font-size:18px;font-weight:600}
+body.rtl .division-card p{font-size:13px;line-height:2}
+body.rtl .division-mark{text-align:left}
+@media(max-width:720px){.division-grid{grid-template-columns:1fr}.division-card{min-height:0;padding:22px 19px;grid-template-columns:32px 1fr 18px}.division-card h3{font-size:21px}}
