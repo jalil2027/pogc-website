@@ -1,40 +1,40 @@
-(() => {
-  const root = document.documentElement;
-  const languageButton = document.querySelector('.language-switch');
-  const menuButton = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.main-nav');
-  const year = document.getElementById('year');
-
-  const setLanguage = (language) => {
-    const isPersian = language === 'fa';
-    root.lang = language;
-    root.dir = isPersian ? 'rtl' : 'ltr';
-    document.body.classList.toggle('rtl', isPersian);
-    document.querySelectorAll('[data-en][data-fa]').forEach((element) => {
-      const value = element.dataset[isPersian ? 'fa' : 'en'];
-      if (value !== undefined) element.innerHTML = value;
+(function(){
+  const root=document.documentElement;
+  const selector=document.getElementById('site-language');
+  const note=document.getElementById('language-note');
+  const menu=document.querySelector('.main-nav');
+  const menuButton=document.querySelector('.menu-toggle');
+  const year=document.getElementById('year');
+  if(year) year.textContent=new Date().getFullYear();
+  const supported=['en','fa'];
+  function applyLanguage(lang,save){
+    if(!supported.includes(lang)) return;
+    root.lang=lang;
+    root.dir=lang==='fa'?'rtl':'ltr';
+    document.body.classList.toggle('rtl',lang==='fa');
+    document.querySelectorAll('[data-en],[data-fa]').forEach(el=>{
+      const value=el.getAttribute('data-'+lang);
+      if(value!==null) el.innerHTML=value;
     });
-    languageButton.textContent = isPersian ? 'EN' : 'فا';
-    languageButton.setAttribute('aria-label', isPersian ? 'Switch to English' : 'تغییر زبان به فارسی');
-    document.title = isPersian
-      ? 'POGC | ریشه‌دار در پارس، گشوده به روی جهان'
-      : 'POGC | Rooted in Persia, Open to the World';
-    try { localStorage.setItem('pogc-language', language); } catch (_) { /* Storage may be unavailable. */ }
-  };
-
-  languageButton.addEventListener('click', () => setLanguage(root.lang === 'fa' ? 'en' : 'fa'));
-  menuButton.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  });
-  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
-  }));
-  year.textContent = new Date().getFullYear();
-
-  let savedLanguage = 'en';
-  try { savedLanguage = localStorage.getItem('pogc-language') || 'en'; } catch (_) { /* Default to English. */ }
-  setLanguage(savedLanguage);
+    if(selector) selector.value=lang;
+    if(note) note.textContent=lang==='fa'?'زبان‌های دیگر به‌تدریج آماده می‌شوند.':'More languages are being prepared.';
+    if(save){try{localStorage.setItem('pogc-site-language',lang)}catch(e){}}
+  }
+  if(selector){
+    let initial='en';
+    try{const saved=localStorage.getItem('pogc-site-language');if(supported.includes(saved))initial=saved}catch(e){}
+    selector.addEventListener('change',()=>{
+      const chosen=selector.value;
+      if(supported.includes(chosen)) applyLanguage(chosen,true);
+      else {selector.value=root.lang; if(note) note.textContent='This translation is not ready yet. / این ترجمه هنوز آماده نیست.';}
+    });
+    applyLanguage(initial,false);
+  }
+  if(menuButton&&menu){
+    menuButton.addEventListener('click',()=>{
+      const open=menu.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded',String(open));
+    });
+    menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));
+  }
 })();
